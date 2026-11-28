@@ -1,0 +1,8 @@
+import { Controller,Get,Req,UseGuards } from '@nestjs/common'; import { PrismaService } from '../prisma/prisma.module'; import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+@Controller('familia') @UseGuards(JwtAuthGuard) export class ParentController {constructor(private db:PrismaService){}
+@Get('mis-alumnos') async alumnos(@Req() req:any){return this.db.alumnoPadre.findMany({where:{padre:{userId:req.user.sub}},include:{alumno:{include:{matriculas:{include:{seccion:{include:{grado:true}}}}}}}});}
+@Get('calificaciones') async calificaciones(@Req() req:any){const ids=(await this.db.alumnoPadre.findMany({where:{padre:{userId:req.user.sub}},select:{alumnoId:true}})).map(x=>x.alumnoId);return this.db.calificacion.findMany({where:{alumnoId:{in:ids}},include:{alumno:true,asignacion:{include:{curso:true}}},orderBy:{fechaRegistro:'desc'}});}
+@Get('asistencias') async asistencias(@Req() req:any){const ids=(await this.db.alumnoPadre.findMany({where:{padre:{userId:req.user.sub}},select:{alumnoId:true}})).map(x=>x.alumnoId);return this.db.asistencia.findMany({where:{alumnoId:{in:ids}},include:{alumno:true},orderBy:{fecha:'desc'}});}
+@Get('tareas') async tareas(@Req() req:any){const ids=(await this.db.alumnoPadre.findMany({where:{padre:{userId:req.user.sub}},select:{alumnoId:true}})).map(x=>x.alumnoId);return this.db.tarea.findMany({include:{asignacion:{include:{curso:true}},entregas:{where:{alumnoId:{in:ids}}}},orderBy:{createdAt:'desc'}});}
+@Get('comunicados') comunicados(){return this.db.comunicado.findMany({where:{publicado:true},orderBy:{createdAt:'desc'}});}
+}
