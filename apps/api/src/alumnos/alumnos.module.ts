@@ -1,5 +1,2 @@
-import { Module } from '@nestjs/common';
-import { AlumnosController } from './alumnos.controller';
-import { AlumnosService } from './alumnos.service';
-@Module({ controllers: [AlumnosController], providers: [AlumnosService] })
-export class AlumnosModule {}
+import { Module } from '@nestjs/common'; import { AlumnosController } from './alumnos.controller'; import { AlumnosService } from './alumnos.service'; import { AuthModule } from '../auth/auth.module';
+@Module({imports:[AuthModule],controllers:[AlumnosController],providers:[AlumnosService]}) export class AlumnosModule {}
