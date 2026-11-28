@@ -1,0 +1,2 @@
+import { Module } from '@nestjs/common'; import { AcademicController } from './academic.controller'; import { PrismaModule } from '../prisma/prisma.module'; import { AuthModule } from '../auth/auth.module';
+@Module({imports:[PrismaModule,AuthModule],controllers:[AcademicController]}) export class AcademicModule {}
