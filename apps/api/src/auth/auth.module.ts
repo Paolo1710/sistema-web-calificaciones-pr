@@ -1,2 +1,9 @@
-import { Module } from '@nestjs/common'; import { JwtModule } from '@nestjs/jwt'; import { AuthController } from './auth.controller'; import { AuthService } from './auth.service'; import { PrismaModule } from '../prisma/prisma.module'; import { JwtAuthGuard } from './jwt-auth.guard';
-@Module({imports:[PrismaModule,JwtModule.register({secret:process.env.JWT_SECRET||'local-development-secret-change-me',signOptions:{expiresIn:'8h'}})],controllers:[AuthController],providers:[AuthService,JwtAuthGuard],exports:[JwtModule,JwtAuthGuard]}) export class AuthModule {}
+import { Module } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
+import { PrismaModule } from '../prisma/prisma.module';
+import { JwtAuthGuard } from './jwt-auth.guard';
+import { RolesGuard } from './roles.guard';
+@Module({imports:[PrismaModule,JwtModule.register({secret:process.env.JWT_SECRET||'local-development-secret-change-me',signOptions:{expiresIn:'8h'}})],controllers:[AuthController],providers:[AuthService,JwtAuthGuard,RolesGuard],exports:[JwtModule,JwtAuthGuard,RolesGuard]})
+export class AuthModule {}
