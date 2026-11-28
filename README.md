@@ -14,7 +14,7 @@ Aplicación para administrar procesos académicos de sexto grado de primaria. Ar
 2. Instalar dependencias: `npm install`.
 3. Copiar `.env.example` como `apps/api/.env` (la API y Prisma leen ese archivo desde la carpeta del backend). Cambiar obligatoriamente `JWT_SECRET` y `SEED_ADMIN_PASSWORD` por valores privados.
 4. Iniciar PostgreSQL: `docker compose up -d postgres`.
-5. Generar el cliente y crear tablas (desde la raíz del repositorio): `npm run db:generate` y `npm run db:migrate -- --name init`.
+5. Generar el cliente y crear tablas (desde la raíz del repositorio): `npm run db:generate` y `npm run db:deploy`.
 6. Crear usuario administrador y datos académicos iniciales: `npm run db:seed`.
 7. Iniciar la aplicación: `npm run dev`.
 8. Abrir http://localhost:3000. API: http://localhost:3001/api.
