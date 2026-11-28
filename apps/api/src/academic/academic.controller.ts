@@ -1,4 +1,4 @@
-import { Body,Controller,Get,Post,Query,UseGuards } from '@nestjs/common'; import { PrismaService } from '../prisma/prisma.service'; import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Body,Controller,Get,Post,Query,UseGuards } from '@nestjs/common'; import { PrismaService } from '../prisma/prisma.module'; import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 @Controller() @UseGuards(JwtAuthGuard) export class AcademicController { constructor(private db:PrismaService){}
 @Get('grados') grados(){return this.db.grado.findMany({include:{secciones:true,cursos:true}})}
 @Get('cursos') cursos(){return this.db.curso.findMany({include:{grado:true}})}
