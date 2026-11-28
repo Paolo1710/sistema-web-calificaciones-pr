@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-const API=process.env.NEXT_PUBLIC_API_URL||'http://localhost:3001/api';
+const API=process.env.NEXT_PUBLIC_API_URL||(process.env.NEXT_PUBLIC_API_HOST?`https://${process.env.NEXT_PUBLIC_API_HOST}/api`:'http://localhost:3001/api');
 type User={id:string;nombre:string;email:string;role:string};
 type Student={id:string;codigo:string;nombres:string;apellidos:string;estado:string};
 const allSections=['Resumen','Alumnos','Usuarios','Docentes','Padres','Matrículas','Asignaciones','Calificaciones','Asistencias','Tareas','Comunicados','Configuración','Reportes','Mi aula','Mis hijos'];
