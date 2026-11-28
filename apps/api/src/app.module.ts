@@ -1,6 +1,2 @@
-import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { PrismaModule } from './prisma/prisma.module';
-import { AlumnosModule } from './alumnos/alumnos.module';
-@Module({ imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AlumnosModule] })
-export class AppModule {}
+import { Module } from '@nestjs/common'; import { ConfigModule } from '@nestjs/config'; import { PrismaModule } from './prisma/prisma.module'; import { AlumnosModule } from './alumnos/alumnos.module'; import { AuthModule } from './auth/auth.module'; import { AcademicModule } from './academic/academic.module';
+@Module({imports:[ConfigModule.forRoot({isGlobal:true}),PrismaModule,AuthModule,AlumnosModule,AcademicModule]}) export class AppModule {}
