@@ -26,7 +26,7 @@ export default function Home(){
  async function load(){if(!token)return;try{if(section==='Resumen'){if(user?.role==='ADMIN'){setReport(await request('/reportes/resumen'));setStudents(await request('/alumnos'));}else if(user?.role==='DOCENTE'){setRecords(await request('/docente/asignaciones'));}else{setRecords(await request('/familia/mis-alumnos'));}return;}
  let path=endpoints[section];if(user?.role==='DOCENTE'&&['Alumnos','Calificaciones','Asistencias','Tareas'].includes(section))path=section==='Alumnos'?'/docente/alumnos':section==='Calificaciones'?'/docente/calificaciones':section==='Asistencias'?'/docente/asistencias':'/docente/tareas';
  if(user?.role==='PADRE'&&['Calificaciones','Asistencias','Tareas','Comunicados'].includes(section))path='/familia/'+section.toLowerCase();
- if(section==='Configuración'){setRecords([]);return;}if(section==='Reportes'){setReport(await request('/reportes/resumen'));setRecords(await request('/reportes/rendimiento'));return;}
+ if(section==='Configuración'){const [grados,secciones,cursos]=await Promise.all([request('/grados'),request('/admin/secciones'),request('/cursos')]);setRecords([...grados.map((x:any)=>({...x,tipoRegistro:'Grado'})),...secciones.map((x:any)=>({...x,tipoRegistro:'Sección'})),...cursos.map((x:any)=>({...x,tipoRegistro:'Curso'}))]);return;}if(section==='Reportes'){setReport(await request('/reportes/resumen'));setRecords(await request('/reportes/rendimiento'));return;}
  if(path){const data=await request(path);setRecords(Array.isArray(data)?data:[]);if(section==='Alumnos')setStudents(data);}
  }catch(e:any){setMessage(e.message);setRecords([]);}}
  useEffect(()=>{if(token&&user)load();},[token,user,section]);
