@@ -16,6 +16,8 @@ model User {
   passwordHash String
   role Role @default(DOCENTE)
   estado EstadoRegistro @default(ACTIVO)
+  docente Docente?
+  padre Padre?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -30,8 +32,32 @@ model Alumno {
   matriculas Matricula[]
   asistencias Asistencia[]
   calificaciones Calificacion[]
+  padres AlumnoPadre[]
+  tareas TareaEntrega[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+model Docente {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  telefono String?
+  asignaciones Asignacion[]
+}
+model Padre {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  telefono String?
+  alumnos AlumnoPadre[]
+}
+model AlumnoPadre {
+  alumnoId String
+  padreId String
+  parentesco String @default("Apoderado")
+  alumno Alumno @relation(fields:[alumnoId], references:[id], onDelete:Cascade)
+  padre Padre @relation(fields:[padreId], references:[id], onDelete:Cascade)
+  @@id([alumnoId,padreId])
 }
 model Grado {
   id String @id @default(cuid())
@@ -46,7 +72,8 @@ model Seccion {
   gradoId String
   grado Grado @relation(fields:[gradoId], references:[id])
   matriculas Matricula[]
-  @@unique([nombre, gradoId])
+  asignaciones Asignacion[]
+  @@unique([nombre,gradoId])
 }
 model Matricula {
   id String @id @default(cuid())
@@ -57,7 +84,7 @@ model Matricula {
   estado EstadoRegistro @default(ACTIVO)
   alumno Alumno @relation(fields:[alumnoId], references:[id])
   seccion Seccion @relation(fields:[seccionId], references:[id])
-  @@unique([alumnoId, anioLectivo])
+  @@unique([alumnoId,anioLectivo])
 }
 model Curso {
   id String @id @default(cuid())
@@ -73,7 +100,10 @@ model Asignacion {
   docenteId String
   anioLectivo Int
   curso Curso @relation(fields:[cursoId], references:[id])
+  seccion Seccion @relation(fields:[seccionId], references:[id])
+  docente Docente @relation(fields:[docenteId], references:[id])
   calificaciones Calificacion[]
+  tareas Tarea[]
 }
 model Calificacion {
   id String @id @default(cuid())
@@ -86,7 +116,7 @@ model Calificacion {
   fechaRegistro DateTime @default(now())
   alumno Alumno @relation(fields:[alumnoId], references:[id])
   asignacion Asignacion @relation(fields:[asignacionId], references:[id])
-  @@unique([alumnoId, asignacionId, periodo, competencia])
+  @@unique([alumnoId,asignacionId,periodo,competencia])
 }
 model Asistencia {
   id String @id @default(cuid())
@@ -95,5 +125,32 @@ model Asistencia {
   estado EstadoAsistencia
   observacion String?
   alumno Alumno @relation(fields:[alumnoId], references:[id])
-  @@unique([alumnoId, fecha])
+  @@unique([alumnoId,fecha])
+}
+model Tarea {
+  id String @id @default(cuid())
+  asignacionId String
+  titulo String
+  descripcion String?
+  fechaEntrega DateTime?
+  createdAt DateTime @default(now())
+  asignacion Asignacion @relation(fields:[asignacionId], references:[id])
+  entregas TareaEntrega[]
+}
+model TareaEntrega {
+  id String @id @default(cuid())
+  tareaId String
+  alumnoId String
+  comentario String?
+  entregadoAt DateTime @default(now())
+  tarea Tarea @relation(fields:[tareaId], references:[id])
+  alumno Alumno @relation(fields:[alumnoId], references:[id])
+  @@unique([tareaId,alumnoId])
+}
+model Comunicado {
+  id String @id @default(cuid())
+  titulo String
+  contenido String
+  publicado Boolean @default(true)
+  createdAt DateTime @default(now())
 }
