@@ -10,6 +10,4 @@ import { Body,Controller,Get,Post,Query,UseGuards } from '@nestjs/common'; impor
 @Post('asistencias') asistencia(@Body() b:any){return this.db.asistencia.upsert({where:{alumnoId_fecha:{alumnoId:b.alumnoId,fecha:new Date(b.fecha)}},create:{alumnoId:b.alumnoId,fecha:new Date(b.fecha),estado:b.estado,observacion:b.observacion},update:{estado:b.estado,observacion:b.observacion}})}
 @Get('tareas') tareas(){return this.db.tarea.findMany({include:{asignacion:{include:{curso:true,seccion:true}},entregas:true},orderBy:{createdAt:'desc'}})}
 @Post('tareas') tarea(@Body() b:any){return this.db.tarea.create({data:{asignacionId:b.asignacionId,titulo:b.titulo,descripcion:b.descripcion,fechaEntrega:b.fechaEntrega?new Date(b.fechaEntrega):undefined}})}
-@Get('comunicados') comunicados(){return this.db.comunicado.findMany({where:{publicado:true},orderBy:{createdAt:'desc'}})}
-@Post('comunicados') comunicado(@Body() b:any){return this.db.comunicado.create({data:{titulo:b.titulo,contenido:b.contenido}})}
 }
