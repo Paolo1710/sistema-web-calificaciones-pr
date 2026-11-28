@@ -5,10 +5,10 @@ datasource db {
   provider = "postgresql"
   url = env("DATABASE_URL")
 }
-enum Role { ADMIN DOCENTE PADRE }
-enum EstadoRegistro { ACTIVO INACTIVO }
-enum NivelLogro { AD A B C }
-enum EstadoAsistencia { PRESENTE TARDANZA FALTA JUSTIFICADA }
+enum Role {\n  ADMIN\n  DOCENTE\n  PADRE\n}
+enum EstadoRegistro {\n  ACTIVO\n  INACTIVO\n}
+enum NivelLogro {\n  AD\n  A\n  B\n  C\n}
+enum EstadoAsistencia {\n  PRESENTE\n  TARDANZA\n  FALTA\n  JUSTIFICADA\n}
 model User {
   id String @id @default(cuid())
   nombre String
