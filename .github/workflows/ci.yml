@@ -41,7 +41,8 @@ jobs:
       - run: npm run db:seed
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/calificaciones?schema=public
-          SEED_ADMIN_PASSWORD: TestPassword123!\n      - run: npm run build
+          SEED_ADMIN_PASSWORD: TestPassword123!
+      - run: npm run build
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/calificaciones?schema=public
           JWT_SECRET: ci-test-secret-with-more-than-thirty-two-characters
