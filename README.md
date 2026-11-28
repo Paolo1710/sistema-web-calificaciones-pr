@@ -1,21 +1,40 @@
 # Sistema web de gestión de calificaciones en primaria
 
-Proyecto para la gestión académica de sexto grado de primaria.
+Aplicación para administrar procesos académicos de sexto grado de primaria. Arquitectura: Next.js + TypeScript, NestJS, Prisma y PostgreSQL.
 
-## Stack previsto
-- Frontend: Next.js + TypeScript + Bootstrap 5
-- Backend: NestJS + Prisma
-- Base de datos: PostgreSQL
+## Requisitos
+- Node.js 20 LTS o superior y npm.
+- Docker Desktop (recomendado) o PostgreSQL 16.
+- Git.
 
-## Módulos
-- Autenticación y roles (administrador, docente y padre de familia)
-- Gestión de alumnos, docentes y padres
-- Matrículas y asignaciones académicas
-- Calificaciones por niveles AD, A, B y C
-- Asistencia, tareas y comunicados
-- Reportes de progreso y alertas de acompañamiento
+## Instalación local
+1. Clonar el repositorio y entrar a la carpeta:
+   `git clone https://github.com/Paolo1710/sistema-web-calificaciones-pr.git`
+   `cd sistema-web-calificaciones-pr`
+2. Instalar dependencias: `npm install`.
+3. Copiar `.env.example` a `.env`. Cambiar obligatoriamente `JWT_SECRET` y `SEED_ADMIN_PASSWORD` por valores privados.
+4. Iniciar PostgreSQL: `docker compose up -d postgres`.
+5. Generar el cliente y crear tablas: `npm run db:generate` y `npm run db:migrate -- --name init`.
+6. Crear usuario administrador y datos académicos iniciales: `npm run db:seed`.
+7. Iniciar la aplicación: `npm run dev`.
+8. Abrir http://localhost:3000. API: http://localhost:3001/api.
 
-## Estado
-Repositorio inicializado. La implementación se incorporará por módulos y se validará antes de considerar cada funcionalidad terminada.
+## Acceso inicial local
+El seed crea el administrador con el correo indicado en `SEED_ADMIN_EMAIL` y contraseña indicada en `SEED_ADMIN_PASSWORD`. Valores de ejemplo del archivo: `admin@colegio.local` / `Cambiar123!`. Son únicamente para desarrollo local: cámbialos antes de usar el sistema y no reutilices estas credenciales en producción.
 
-Los datos de prueba deben ser ficticios. Antes de utilizar datos reales de menores, configurar controles de acceso, HTTPS, copias de seguridad y políticas de privacidad.
+## API disponible
+- `POST /api/auth/login`: inicia sesión y devuelve JWT.
+- `GET/POST /api/alumnos`: lista y registra alumnos (requiere Bearer token).
+- `GET /api/grados`, `GET /api/cursos`, `GET/POST /api/matriculas`.
+- `GET/POST /api/calificaciones`: registra niveles AD, A, B o C por competencia.
+- `GET/POST /api/asistencias`: consulta y registra asistencia.
+- `GET/POST /api/tareas`: consulta y crea tareas.
+- `GET/POST /api/comunicados`: consulta y publica comunicados.
+
+## Antes de producción
+Este repositorio contiene una primera versión funcional en desarrollo, no una instalación certificada para producción. Antes de incorporar datos reales de menores se debe: desplegar con HTTPS, definir un secreto JWT seguro, cambiar credenciales, configurar copias de seguridad y restauración, restringir red y CORS, implementar permisos detallados por rol y propiedad del alumno, registrar auditoría, revisar privacidad y consentimiento, y ejecutar pruebas funcionales/de seguridad. El usuario administrador inicial tiene privilegios amplios. No publicar archivos `.env`.
+
+## Tecnologías
+- Frontend: Next.js 14, React 18, Bootstrap 5.
+- Backend: NestJS 10, JWT, bcrypt.
+- Datos: PostgreSQL 16, Prisma 6.
