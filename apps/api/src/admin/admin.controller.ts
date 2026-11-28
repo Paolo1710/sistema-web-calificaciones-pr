@@ -9,7 +9,8 @@ class CreateUserDto { @IsString() @MinLength(3) nombre:string; @IsEmail() email:
 @Post('padres/:id/alumnos') async vincular(@Param('id') padreId:string,@Body() b:any){if(!b.alumnoId)throw new BadRequestException('alumnoId es obligatorio');return this.db.alumnoPadre.upsert({where:{alumnoId_padreId:{alumnoId:b.alumnoId,padreId}},create:{alumnoId:b.alumnoId,padreId,parentesco:b.parentesco||'Apoderado'},update:{parentesco:b.parentesco||'Apoderado'}});}
 @Get('asignaciones') asignaciones(){return this.db.asignacion.findMany({include:{curso:true,seccion:{include:{grado:true}},docente:{include:{user:{select:{nombre:true}}}}},orderBy:{anioLectivo:'desc'}});}
 @Post('asignaciones') asignar(@Body() b:any){return this.db.asignacion.create({data:{cursoId:b.cursoId,seccionId:b.seccionId,docenteId:b.docenteId,anioLectivo:Number(b.anioLectivo)}});}
-@Post('grados') grado(@Body() b:any){return this.db.grado.create({data:{nombre:b.nombre,nivel:b.nivel||'Primaria'}});}
+@Get('secciones') secciones(){return this.db.seccion.findMany({include:{grado:true},orderBy:{nombre:'asc'}});}
+ @Post('grados') grado(@Body() b:any){return this.db.grado.create({data:{nombre:b.nombre,nivel:b.nivel||'Primaria'}});}
 @Post('secciones') seccion(@Body() b:any){return this.db.seccion.create({data:{nombre:b.nombre,gradoId:b.gradoId}});}
 @Post('cursos') curso(@Body() b:any){return this.db.curso.create({data:{nombre:b.nombre,gradoId:b.gradoId}});}
 }
