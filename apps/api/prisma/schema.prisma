@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role { ADMIN DOCENTE PADRE }
+enum EstadoRegistro { ACTIVO INACTIVO }
+enum NivelLogro { AD A B C }
+enum EstadoAsistencia { PRESENTE TARDANZA FALTA JUSTIFICADA }
+model User {
+  id String @id @default(cuid())
+  nombre String
+  email String @unique
+  passwordHash String
+  role Role @default(DOCENTE)
+  estado EstadoRegistro @default(ACTIVO)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Alumno {
+  id String @id @default(cuid())
+  codigo String @unique
+  nombres String
+  apellidos String
+  fechaNacimiento DateTime?
+  direccion String?
+  estado EstadoRegistro @default(ACTIVO)
+  matriculas Matricula[]
+  asistencias Asistencia[]
+  calificaciones Calificacion[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Grado {
+  id String @id @default(cuid())
+  nombre String
+  nivel String @default("Primaria")
+  secciones Seccion[]
+  cursos Curso[]
+}
+model Seccion {
+  id String @id @default(cuid())
+  nombre String
+  gradoId String
+  grado Grado @relation(fields:[gradoId], references:[id])
+  matriculas Matricula[]
+  @@unique([nombre, gradoId])
+}
+model Matricula {
+  id String @id @default(cuid())
+  alumnoId String
+  seccionId String
+  anioLectivo Int
+  fecha DateTime @default(now())
+  estado EstadoRegistro @default(ACTIVO)
+  alumno Alumno @relation(fields:[alumnoId], references:[id])
+  seccion Seccion @relation(fields:[seccionId], references:[id])
+  @@unique([alumnoId, anioLectivo])
+}
+model Curso {
+  id String @id @default(cuid())
+  nombre String
+  gradoId String
+  grado Grado @relation(fields:[gradoId], references:[id])
+  asignaciones Asignacion[]
+}
+model Asignacion {
+  id String @id @default(cuid())
+  cursoId String
+  seccionId String
+  docenteId String
+  anioLectivo Int
+  curso Curso @relation(fields:[cursoId], references:[id])
+  calificaciones Calificacion[]
+}
+model Calificacion {
+  id String @id @default(cuid())
+  alumnoId String
+  asignacionId String
+  periodo String
+  competencia String
+  nivel NivelLogro
+  observacion String?
+  fechaRegistro DateTime @default(now())
+  alumno Alumno @relation(fields:[alumnoId], references:[id])
+  asignacion Asignacion @relation(fields:[asignacionId], references:[id])
+  @@unique([alumnoId, asignacionId, periodo, competencia])
+}
+model Asistencia {
+  id String @id @default(cuid())
+  alumnoId String
+  fecha DateTime
+  estado EstadoAsistencia
+  observacion String?
+  alumno Alumno @relation(fields:[alumnoId], references:[id])
+  @@unique([alumnoId, fecha])
+}
