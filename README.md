@@ -22,7 +22,14 @@ Aplicación para administrar procesos académicos de sexto grado de primaria. Ar
 ## Acceso inicial local
 El seed crea el administrador con el correo indicado en `SEED_ADMIN_EMAIL` y contraseña indicada en `SEED_ADMIN_PASSWORD`. Valores de ejemplo del archivo: `admin@colegio.local` / `Cambiar123!`. Son únicamente para desarrollo local: cámbialos antes de usar el sistema y no reutilices estas credenciales en producción.
 
-## Módulos incluidos\n- Administración de usuarios, perfiles docentes y apoderados, estado de cuentas y vínculo apoderado-alumno.\n- Registro de estudiantes, matrícula, grados, secciones, cursos y asignaciones docentes.\n- Espacio docente: cursos asignados, estudiantes, calificaciones por competencia, asistencia y tareas.\n- Portal familiar: estudiantes vinculados, calificaciones, asistencia, tareas, entregas y comunicados.\n- Reportes de resumen, rendimiento, asistencia y alertas por nivel C o inasistencias frecuentes.\n\n## API disponible
+## Módulos incluidos
+- Administración de usuarios, perfiles docentes y apoderados, estado de cuentas y vínculo apoderado-alumno.
+- Registro de estudiantes, matrícula, grados, secciones, cursos y asignaciones docentes.
+- Espacio docente: cursos asignados, estudiantes, calificaciones por competencia, asistencia y tareas.
+- Portal familiar: estudiantes vinculados, calificaciones, asistencia, tareas, entregas y comunicados.
+- Reportes de resumen, rendimiento, asistencia y alertas por nivel C o inasistencias frecuentes.
+
+## API disponible
 - `POST /api/auth/login`: inicia sesión y devuelve JWT.
 - `GET/POST /api/alumnos`: lista y registra alumnos (requiere Bearer token).
 - `GET /api/grados`, `GET /api/cursos`, `GET/POST /api/matriculas`.
